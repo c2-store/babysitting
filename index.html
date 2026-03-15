@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Marilou 🍼 Baby Sitter – Amponville</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:   #FFF9F0;
+      --mint:    #B8EDD4;
+      --mint-d:  #7DCAA8;
+      --yellow:  #FFE566;
+      --yellow-d:#F5C800;
+      --coral:   #FF8C7A;
+      --coral-d: #E06050;
+      --sky:     #C5E8FF;
+      --sky-d:   #7CC4F0;
+      --lav:     #DDD5FF;
+      --lav-d:   #A899E8;
+      --dark:    #2C2C3A;
+      --mid:     #6B6B80;
+      --white:   #FFFFFF;
+      --radius:  20px;
+      --shadow:  0 4px 0 0;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF8C7A' opacity='.7'/%3E%3C/svg%3E") 16 16, auto;
+    }
+
+    h1,h2,h3,h4 { font-family:'Fredoka One',cursive; font-weight:400; }
+
+    /* ==============================
+       FLOATING TOYS BACKGROUND
+    ============================== */
+    .toy-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .toy-bg svg {
+      position: absolute;
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .toy-bg svg:nth-child(1)  { top:5%;  left:3%;  width:60px;  animation-delay:0s;    animation-duration:7s; }
+    .toy-bg svg:nth-child(2)  { top:12%; right:5%; width:50px;  animation-delay:1s;    animation-duration:5s; }
+    .toy-bg svg:nth-child(3)  { top:30%; left:1%;  width:45px;  animation-delay:2s;    animation-duration:8s; }
+    .toy-bg svg:nth-child(4)  { top:50%; right:2%; width:55px;  animation-delay:.5s;   animation-duration:6s; }
+    .toy-bg svg:nth-child(5)  { top:65%; left:4%;  width:40px;  animation-delay:3s;    animation-duration:7s; }
+    .toy-bg svg:nth-child(6)  { top:80%; right:4%; width:50px;  animation-delay:1.5s;  animation-duration:5s; }
+    .toy-bg svg:nth-child(7)  { top:90%; left:8%;  width:45px;  animation-delay:2.5s;  animation-duration:6s; }
+    .toy-bg svg:nth-child(8)  { top:20%; left:90%; width:48px;  animation-delay:4s;    animation-duration:7s; }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50%      { transform: translateY(-18px) rotate(5deg); }
+    }
+
+    /* ==============================
+       NAV
+    ============================== */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--white);
+      border-bottom: 3px solid var(--yellow);
+      display: flex; justify-content: center; align-items: center;
+      gap: 1.5rem; padding: .8rem 1.5rem; flex-wrap: wrap;
+    }
+    .nav-logo {
+      font-family:'Fredoka One',cursive; font-size:1.4rem;
+      color: var(--coral); margin-right: .5rem;
+    }
+    nav a {
+      font-weight: 700; text-decoration: none; color: var(--dark);
+      font-size: .9rem; padding: .4rem .9rem;
+      border-radius: 999px; transition: background .2s, color .2s;
+    }
+    nav a:hover { background: var(--yellow); color: var(--dark); }
+
+    /* ==============================
+       HERO
+    ============================== */
+    #hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 5rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    /* dashed border decorative ring */
+    #hero::before {
+      content:'';
+      position:absolute;
+      width:520px; height:520px;
+      border-radius:50%;
+      border: 4px dashed var(--mint);
+      top:50%; left:50%; transform:translate(-50%,-50%);
+      animation: spin 30s linear infinite;
+      z-index:0;
+    }
+    @keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+    .hero-badge {
+      position: relative; z-index:1;
+      display: inline-block;
+      background: var(--yellow); color: var(--dark);
+      font-family:'Fredoka One',cursive; font-size:1rem;
+      padding:.4rem 1.2rem; border-radius:999px;
+      border: 3px solid var(--dark); box-shadow: 3px 3px 0 var(--dark);
+      margin-bottom:1.2rem; letter-spacing:.5px;
+    }
+
+    #hero h1 {
+      position:relative; z-index:1;
+      font-size: clamp(3rem,11vw,6.5rem);
+      line-height: 1.05;
+      color: var(--dark);
+    }
+    #hero h1 .accent { color: var(--coral); }
+    #hero h1 .accent2 { color: var(--mint-d); }
+
+    .hero-sub {
+      position:relative; z-index:1;
+      font-size:1.15rem; color: var(--mid);
+      font-weight: 600; margin-top:.8rem;
+    }
+
+    .hero-cards {
+      position:relative; z-index:1;
+      display:flex; flex-wrap:wrap; gap:1rem;
+      justify-content:center; margin-top:2.5rem;
+    }
+    .hcard {
+      background: var(--white);
+      border: 3px solid var(--dark);
+      border-radius: 18px;
+      padding: .7rem 1.3rem;
+      box-shadow: 4px 4px 0 var(--dark);
+      font-weight: 700; font-size:.95rem;
+      display:flex; align-items:center; gap:.5rem;
+      transition: transform .15s;
+    }
+    .hcard:hover { transform:translateY(-3px); }
+    .hcard.yellow { background:var(--yellow); }
+    .hcard.mint   { background:var(--mint); }
+    .hcard.sky    { background:var(--sky); }
+    .hcard.lav    { background:var(--lav); }
+
+    .cta-btns {
+      position:relative; z-index:1;
+      display:flex; gap:1rem; flex-wrap:wrap;
+      justify-content:center; margin-top:2.2rem;
+    }
+    .btn {
+      font-family:'Fredoka One',cursive; font-size:1.2rem;
+      padding:.75rem 2rem; border-radius:999px;
+      border: 3px solid var(--dark); cursor:pointer;
+      text-decoration:none; display:inline-block;
+      transition:transform .15s, box-shadow .15s;
+    }
+    .btn-coral  { background:var(--coral);  color:#fff; box-shadow:4px 4px 0 var(--dark); }
+    .btn-mint   { background:var(--mint);   color:var(--dark); box-shadow:4px 4px 0 var(--dark); }
+    .btn:hover  { transform:translateY(-3px); box-shadow:6px 6px 0 var(--dark); }
+    .btn:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+    /* ==============================
+       DIVIDER – wavy band
+    ============================== */
+    .wave-divider { width:100%; line-height:0; }
+    .wave-divider svg { width:100%; display:block; }
+
+    /* ==============================
+       SECTIONS
+    ============================== */
+    section { position:relative; z-index:1; padding:5rem 1.5rem; }
+    .section-title {
+      font-size:clamp(2rem,5vw,3rem);
+      text-align:center; margin-bottom:2.8rem;
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+    }
+    .section-title .pill {
+      background:var(--yellow); border:3px solid var(--dark);
+      border-radius:999px; padding:.15rem 1rem;
+      box-shadow:3px 3px 0 var(--dark); display:inline-block;
+    }
+
+    /* ==============================
+       PROFIL
+    ============================== */
+    #profil { background: #F5FFF9; }
+    .profil-grid {
+      max-width:960px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:1.5rem;
+    }
+    .pcard {
+      background:var(--white); border:3px solid var(--dark);
+      border-radius:24px; padding:1.8rem;
+      box-shadow:5px 5px 0 var(--dark);
+      transition:transform .2s;
+    }
+    .pcard:hover { transform:translateY(-4px); }
+    .pcard h3 { font-size:1.4rem; margin-bottom:1.1rem; display:flex; align-items:center; gap:.5rem; }
+    .pcard.yellow { border-top:6px solid var(--yellow-d); }
+    .pcard.mint   { border-top:6px solid var(--mint-d); }
+    .pcard.coral  { border-top:6px solid var(--coral); }
+
+    .tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .tag {
+      border:2px solid var(--dark); border-radius:999px;
+      padding:.25rem .85rem; font-size:.88rem; font-weight:700;
+    }
+    .tag.y { background:var(--yellow); }
+    .tag.m { background:var(--mint); }
+    .tag.s { background:var(--sky); }
+    .tag.l { background:var(--lav); }
+
+    .exp-item { padding:.6rem 0 .6rem 1rem; border-left:4px solid var(--coral); margin-bottom:.6rem; }
+    .exp-item strong { display:block; font-weight:800; font-size:.95rem; }
+    .exp-item span   { color:var(--mid); font-size:.85rem; }
+
+    /* ==============================
+       RDV
+    ============================== */
+    #rdv { background:var(--cream); }
+    .form-box {
+      max-width:580px; margin:0 auto;
+      background:var(--white); border:3px solid var(--dark);
+      border-radius:28px; padding:2.5rem;
+      box-shadow:6px 6px 0 var(--dark);
+    }
+    .notice {
+      background:var(--yellow); border:2px solid var(--dark);
+      border-radius:14px; padding:1rem 1.2rem;
+      margin-bottom:1.5rem; font-size:.88rem; line-height:1.7;
+    }
+    .notice strong { color:#5a3e00; }
+    .notice code { background:#fff8d6; padding:1px 5px; border-radius:4px; font-family:monospace; }
+    .notice ol { padding-left:1.2rem; margin-top:.3rem; }
+
+    .form-row { margin-bottom:1.2rem; }
+    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.2rem; }
+    label { display:block; font-weight:800; margin-bottom:.4rem; font-size:.92rem; }
+    input, textarea {
+      width:100%; padding:.75rem 1rem;
+      border:2.5px solid #d0d0dc; border-radius:12px;
+      font-family:'Nunito',sans-serif; font-size:1rem;
+      background:#FAFAFA; color:var(--dark);
+      transition:border-color .2s, box-shadow .2s;
+    }
+    input:focus, textarea:focus {
+      outline:none; border-color:var(--coral);
+      box-shadow:0 0 0 3px rgba(255,140,122,.2);
+    }
+    textarea { resize:vertical; min-height:90px; }
+
+    .alert { display:none; text-align:center; padding:1rem; border-radius:12px; font-weight:700; margin-bottom:1rem; border:2px solid; }
+    .alert-ok  { background:#DCFCE7; color:#166534; border-color:#86EFAC; }
+    .alert-err { background:#FEE2E2; color:#991B1B; border-color:#FCA5A5; }
+
+    /* ==============================
+       AVIS
+    ============================== */
+    #avis { background:#FFFBF0; }
+    .avis-grid {
+      max-width:960px; margin:0 auto 3rem;
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1.5rem;
+    }
+    .avis-card {
+      background:var(--white); border:3px solid var(--dark);
+      border-radius:22px; padding:1.5rem;
+      box-shadow:5px 5px 0 var(--dark);
+      animation:pop .3s ease;
+    }
+    @keyframes pop { from{opacity:0;transform:scale(.93)} to{opacity:1;transform:none} }
+    .stars-disp { font-size:1.3rem; }
+    .avis-card p { margin-top:.5rem; font-size:.95rem; line-height:1.55; color:#444; }
+    .avis-author { margin-top:.9rem; font-weight:800; font-size:.9rem; color:var(--coral); }
+    .avis-date   { font-size:.78rem; color:#bbb; }
+    .avis-load   { text-align:center; color:var(--mid); padding:2rem; grid-column:1/-1; font-size:1rem; }
+
+    .avis-form-box {
+      max-width:560px; margin:0 auto;
+      background:var(--white); border:3px solid var(--dark);
+      border-radius:28px; padding:2rem 2.5rem;
+      box-shadow:6px 6px 0 var(--mint-d);
+    }
+    .avis-form-box h3 { font-size:1.5rem; text-align:center; margin-bottom:1.2rem; color:var(--dark); }
+
+    .star-sel { display:flex; gap:.4rem; margin-bottom:1rem; }
+    .star-sel span {
+      font-size:2rem; cursor:pointer;
+      filter:grayscale(1) opacity(.4);
+      transition:filter .15s,transform .15s;
+    }
+    .star-sel span.on { filter:none; transform:scale(1.2); }
+
+    /* ==============================
+       CONTACT
+    ============================== */
+    #contact { background:#F5FFF9; }
+    .contact-wrap {
+      max-width:500px; margin:0 auto;
+      display:flex; flex-direction:column; gap:1.1rem;
+    }
+    .citem {
+      background:var(--white); border:3px solid var(--dark);
+      border-radius:18px; padding:1.1rem 1.8rem;
+      box-shadow:4px 4px 0 var(--dark);
+      font-size:1.05rem; display:flex;
+      align-items:center; gap:.9rem;
+      transition:transform .15s;
+    }
+    .citem:hover { transform:translateY(-3px); }
+    .citem a { color:var(--dark); text-decoration:none; font-weight:800; }
+    .citem a:hover { color:var(--coral); }
+    .citem.c-yellow { background:var(--yellow); }
+    .citem.c-mint   { background:var(--mint); }
+    .citem.c-sky    { background:var(--sky); }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    footer {
+      background:var(--dark); color:#ccc;
+      text-align:center; padding:2.5rem 1rem;
+      font-size:.9rem; position:relative; z-index:1;
+    }
+    footer strong { color:var(--yellow); font-family:'Fredoka One',cursive; font-size:1.2rem; }
+    footer a { color:var(--mint); text-decoration:none; }
+    .footer-toys { font-size:1.6rem; letter-spacing:.4rem; margin-bottom:.8rem; }
+
+    /* ==============================
+       SCROLL FADE
+    ============================== */
+    .fi { opacity:1; transform:none; transition:opacity .6s,transform .6s; }
+    .fi.animate { opacity:0; transform:translateY(28px); }
+    .fi.animate.v { opacity:1; transform:none; }
+
+    @media(max-width:600px){
+      nav { gap:.5rem; }
+      .form-box,.avis-form-box { padding:1.5rem; }
+      .form-row-2 { grid-template-columns:1fr; }
+      #hero::before { width:300px; height:300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating toy background -->
+<div class="toy-bg" aria-hidden="true">
+
+  <!-- Biberon -->
+  <svg viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.18">
+    <rect x="25" y="30" width="30" height="70" rx="14" fill="#C5E8FF" stroke="#2C2C3A" stroke-width="3"/>
+    <rect x="29" y="10" width="22" height="22" rx="6" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <ellipse cx="40" cy="8" rx="8" ry="5" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="2"/>
+    <rect x="32" y="55" width="16" height="4" rx="2" fill="#7DCAA8"/>
+    <rect x="32" y="65" width="16" height="4" rx="2" fill="#7DCAA8"/>
+    <rect x="32" y="75" width="10" height="4" rx="2" fill="#7DCAA8"/>
+  </svg>
+
+  <!-- Étoile -->
+  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.18">
+    <polygon points="40,5 49,30 76,30 54,47 62,72 40,56 18,72 26,47 4,30 31,30" fill="#FFE566" stroke="#2C2C3A" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="40" cy="38" r="8" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="2"/>
+  </svg>
+
+  <!-- Sucette -->
+  <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.18">
+    <circle cx="40" cy="35" r="28" fill="#DDD5FF" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="40" cy="35" r="14" fill="#fff" stroke="#2C2C3A" stroke-width="2.5"/>
+    <rect x="37" y="60" width="6" height="25" rx="3" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="2"/>
+    <rect x="27" y="82" width="26" height="6" rx="3" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="2"/>
+  </svg>
+
+  <!-- Ourson -->
+  <svg viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.15">
+    <ellipse cx="45" cy="60" rx="30" ry="32" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="45" cy="30" r="22" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="30" cy="14" r="10" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="60" cy="14" r="10" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="38" cy="27" r="4" fill="#2C2C3A"/>
+    <circle cx="52" cy="27" r="4" fill="#2C2C3A"/>
+    <ellipse cx="45" cy="38" rx="9" ry="6" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="2"/>
+  </svg>
+
+  <!-- Balle -->
+  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.18">
+    <circle cx="40" cy="40" r="34" fill="#B8EDD4" stroke="#2C2C3A" stroke-width="3"/>
+    <path d="M10 40 Q40 20 70 40" stroke="#2C2C3A" stroke-width="2.5" fill="none"/>
+    <path d="M10 40 Q40 60 70 40" stroke="#2C2C3A" stroke-width="2.5" fill="none"/>
+    <line x1="40" y1="6" x2="40" y2="74" stroke="#2C2C3A" stroke-width="2.5"/>
+  </svg>
+
+  <!-- Hochet -->
+  <svg viewBox="0 0 70 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.15">
+    <circle cx="35" cy="35" r="28" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="3"/>
+    <rect x="31" y="60" width="8" height="35" rx="4" fill="#FFE566" stroke="#2C2C3A" stroke-width="2.5"/>
+    <circle cx="24" cy="28" r="5" fill="#fff" opacity=".5"/>
+    <circle cx="42" cy="22" r="3" fill="#fff" opacity=".4"/>
+  </svg>
+
+  <!-- Canard -->
+  <svg viewBox="0 0 90 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.15">
+    <ellipse cx="45" cy="52" rx="34" ry="22" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="62" cy="28" r="18" fill="#FFE566" stroke="#2C2C3A" stroke-width="3"/>
+    <path d="M78 28 L92 24 L88 32 Z" fill="#FF8C7A" stroke="#2C2C3A" stroke-width="2"/>
+    <circle cx="67" cy="23" r="3" fill="#2C2C3A"/>
+  </svg>
+
+  <!-- Lune & étoiles -->
+  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.15">
+    <path d="M50 15 Q20 25 25 55 Q45 70 65 55 Q40 50 38 25 Z" fill="#DDD5FF" stroke="#2C2C3A" stroke-width="3"/>
+    <circle cx="18" cy="18" r="4" fill="#FFE566" stroke="#2C2C3A" stroke-width="2"/>
+    <circle cx="68" cy="22" r="3" fill="#FFE566" stroke="#2C2C3A" stroke-width="2"/>
+    <circle cx="12" cy="50" r="2.5" fill="#FFE566" stroke="#2C2C3A" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">🍼 Marilou Baby Sitter</span>
+  <a href="#hero">Accueil</a>
+  <a href="#profil">Profil</a>
+  <a href="#rdv">Réserver</a>
+  <a href="#avis">Avis</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<section id="hero">
+  <div class="hero-badge">🌟 Babysitter de confiance à Amponville</div>
+  <h1>
+    <span class="accent">Marilou</span><br/>
+    🍼 Baby<span class="accent2">Sitter</span> 🧸
+  </h1>
+  <p class="hero-sub">Disponible pour garder vos petits bouts 👶✨</p>
+
+  <div class="hero-cards fi">
+    <div class="hcard yellow">📍 Amponville &amp; alentours</div>
+  </div>
+
+  <div class="cta-btns">
+    <a href="#rdv" class="btn btn-coral">📅 Réserver une garde</a>
+    <a href="#contact" class="btn btn-mint">📞 Me contacter</a>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,80 1080,-20 1440,30 L1440,60 L0,60 Z" fill="#F5FFF9"/>
+  </svg>
+</div>
+
+<!-- ============================== PROFIL ============================== -->
+<section id="profil">
+  <div class="section-title">
+    👧 Mon <span class="pill">Profil</span>
+  </div>
+  <div class="profil-grid">
+    <div class="pcard yellow fi">
+      <h3>✨ Mes qualités</h3>
+      <div class="tags">
+        <span class="tag y">Sérieuse</span>
+        <span class="tag y">Responsable</span>
+        <span class="tag m">Patiente</span>
+        <span class="tag m">Attentive</span>
+        <span class="tag s">Autonome</span>
+        <span class="tag s">Bienveillante</span>
+        <span class="tag l">Ponctuelle</span>
+      </div>
+    </div>
+    <div class="pcard mint fi">
+      <h3>🎒 Formation</h3>
+      <div class="tags">
+        <span class="tag m">Étudiante infirmière – 1re année</span>
+        <span class="tag s">Premiers secours</span>
+        <span class="tag l">Permis B · Véhiculée</span>
+      </div>
+    </div>
+    <div class="pcard coral fi">
+      <h3>🏅 Expériences</h3>
+      <div class="exp-item">
+        <strong>Garde de mes neveux</strong>
+        <span>Babysitting en famille depuis 2 ans</span>
+      </div>
+      <div class="exp-item">
+        <strong>Bénévolat basket</strong>
+        <span>Entraînement d'enfants</span>
+      </div>
+      <div class="exp-item">
+        <strong>Baby-sitting régulier</strong>
+        <span>2 ans d'expérience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,-20 1080,80 1440,30 L1440,60 L0,60 Z" fill="#FFF9F0"/>
+  </svg>
+</div>
+
+<!-- ============================== RDV ============================== -->
+<section id="rdv">
+  <div class="section-title">
+    📅 <span class="pill">Réserver</span> une garde
+  </div>
+
+  <div class="form-box fi">
+
+
+    <div id="rdv-ok"  class="alert alert-ok">🎉 Demande envoyée ! Marilou te contacte rapidement.</div>
+    <div id="rdv-err" class="alert alert-err">❌ Erreur. Réessaie ou appelle le 07 72 10 13 11.</div>
+
+    <form id="rdv-form">
+      <div class="form-row">
+        <label>👋 Prénom &amp; nom *</label>
+        <input type="text" name="nom" placeholder="Ex : Marie Dupont" required/>
+      </div>
+      <div class="form-row">
+        <label>📱 Téléphone *</label>
+        <input type="tel" name="telephone" placeholder="06 xx xx xx xx" required/>
+      </div>
+      <div class="form-row">
+        <label>📧 Email</label>
+        <input type="email" name="email" placeholder="votre@email.fr"/>
+      </div>
+      <div class="form-row">
+        <label>📅 Date souhaitée *</label>
+        <input type="date" name="date" required/>
+      </div>
+      <div class="form-row-2">
+        <div><label>🕐 Heure début *</label><input type="time" name="heure_debut" required/></div>
+        <div><label>🕔 Heure fin *</label><input type="time" name="heure_fin" required/></div>
+      </div>
+      <div class="form-row">
+        <label>👶 Enfants (nombre &amp; âges) *</label>
+        <input type="text" name="enfants" placeholder="Ex : 2 enfants – 3 ans et 6 ans" required/>
+      </div>
+      <div class="form-row">
+        <label>📝 Infos complémentaires</label>
+        <textarea name="message" placeholder="Activités souhaitées, besoins particuliers..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-coral" id="rdv-btn" style="width:100%;border:3px solid var(--dark)">
+        Envoyer ma demande 🌸
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,80 1080,-20 1440,30 L1440,60 L0,60 Z" fill="#FFFBF0"/>
+  </svg>
+</div>
+
+<!-- ============================== AVIS ============================== -->
+<section id="avis">
+  <div class="section-title">
+    ⭐ Les <span class="pill">Avis</span>
+  </div>
+
+  <div class="avis-grid" id="avis-list">
+    <p class="avis-load">Chargement des avis... 🍼</p>
+  </div>
+
+  <div class="avis-form-box fi">
+    <h3>💬 Laisser un avis</h3>
+    <div id="avis-ok"  class="alert alert-ok">⭐ Merci ! Votre avis est publié.</div>
+    <div id="avis-err" class="alert alert-err">❌ Erreur. Veuillez réessayer.</div>
+    <form id="avis-form">
+      <div class="form-row">
+        <label>👤 Votre prénom *</label>
+        <input type="text" id="avis-nom" placeholder="Ex : Julie" required/>
+      </div>
+      <div class="form-row">
+        <label>⭐ Note *</label>
+        <div class="star-sel" id="star-sel">
+          <span data-v="1">⭐</span><span data-v="2">⭐</span><span data-v="3">⭐</span>
+          <span data-v="4">⭐</span><span data-v="5">⭐</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>💬 Votre avis *</label>
+        <textarea id="avis-texte" placeholder="Partagez votre expérience..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-mint" id="avis-btn" style="width:100%;border:3px solid var(--dark)">
+        Publier mon avis ✨
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,-20 1080,80 1440,30 L1440,60 L0,60 Z" fill="#F5FFF9"/>
+  </svg>
+</div>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact">
+  <div class="section-title">
+    📞 Me <span class="pill">Contacter</span>
+  </div>
+  <div class="contact-wrap fi">
+    <div class="citem c-yellow">📱 <a href="tel:0772101311">07 72 10 13 11</a></div>
+    <div class="citem c-mint">💬 <a href="sms:0772101311">Envoyer un SMS</a></div>
+    <div class="citem c-sky">📍 Amponville et alentours</div>
+    <div class="citem">🕐 Soirs · Week-ends · Vacances scolaires</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-toys">🍼 🧸 ⭐ 🎀 🦆</div>
+  <strong>Marilou – Babysitter</strong><br/>
+  <span style="margin:.4rem 0;display:block">Amponville &nbsp;·&nbsp; <a href="tel:0772101311">07 72 10 13 11</a></span>
+  <span style="font-size:.78rem;opacity:.5">Hébergé gratuitement sur Netlify · Avis sur Firebase</span>
+</footer>
+
+<!-- ================================================================
+     SCRIPTS
+================================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://xzpbcuddhilodvfalxaa.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6cGJjdWRkaGlsb2R2ZmFseGFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1MzAwMTksImV4cCI6MjA4NzEwNjAxOX0.zJ2HGME6YvzyyYKu-PPA2XUzw2PqJfGs5xITvG7NYvc";
+
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function makeCard(a) {
+    const stars = '★'.repeat(a.note) + '☆'.repeat(5 - a.note);
+    const d = document.createElement('div');
+    d.className = 'avis-card';
+    const date = a.created_at
+      ? new Date(a.created_at).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})
+      : "À l'instant";
+    d.innerHTML = `<div class="stars-disp">${stars}</div>
+      <p>${a.texte}</p>
+      <div class="avis-author">— ${a.nom}</div>
+      <div class="avis-date">${date}</div>`;
+    return d;
+  }
+
+  function renderList(list) {
+    const el = document.getElementById('avis-list');
+    el.innerHTML = '';
+    if (!list || !list.length) {
+      el.innerHTML = '<p class="avis-load">Soyez le premier à laisser un avis ! ⭐</p>';
+      return;
+    }
+    list.forEach(a => el.appendChild(makeCard(a)));
+  }
+
+  // Charger les avis au démarrage
+  async function loadAvis() {
+    const { data, error } = await sb.from('avis').select('*').order('created_at', { ascending: false });
+    if (error) { console.warn('Erreur chargement:', error); renderList([]); }
+    else renderList(data);
+  }
+  loadAvis();
+
+  // Étoiles
+  let sel = 5;
+  const starEls = document.querySelectorAll('#star-sel span');
+  function setStars(v) { sel=v; starEls.forEach(s => s.classList.toggle('on', +s.dataset.v <= v)); }
+  setStars(5);
+  starEls.forEach(s => {
+    s.addEventListener('click', () => { sel=+s.dataset.v; setStars(sel); });
+    s.addEventListener('mouseover', () => setStars(+s.dataset.v));
+  });
+  document.getElementById('star-sel').addEventListener('mouseleave', () => setStars(sel));
+
+  // Soumettre un avis
+  document.getElementById('avis-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nom   = document.getElementById('avis-nom').value.trim();
+    const texte = document.getElementById('avis-texte').value.trim();
+    const btn   = document.getElementById('avis-btn');
+    const okEl  = document.getElementById('avis-ok');
+    const errEl = document.getElementById('avis-err');
+    okEl.style.display = errEl.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Publication...';
+
+    const { data, error } = await sb.from('avis').insert([{ nom, note: sel, texte }]).select();
+    if (error) {
+      console.warn('Erreur insert:', error);
+      errEl.style.display = 'block';
+    } else {
+      document.getElementById('avis-list').prepend(makeCard(data[0] || { nom, note: sel, texte }));
+      okEl.style.display = 'block';
+      e.target.reset(); setStars(5);
+    }
+    btn.disabled = false; btn.textContent = 'Publier mon avis ✨';
+    setTimeout(() => { okEl.style.display = errEl.style.display = 'none'; }, 4000);
+  });
+
+  const FORMSPREE_ID = "xykddkgg";
+  document.getElementById('rdv-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn=document.getElementById('rdv-btn');
+    const okEl=document.getElementById('rdv-ok');
+    const errEl=document.getElementById('rdv-err');
+    okEl.style.display=errEl.style.display='none';
+    btn.disabled=true; btn.textContent='Envoi en cours...';
+    try {
+      const res=await fetch(`https://formspree.io/f/${FORMSPREE_ID}`,{
+        method:'POST', body:new FormData(e.target), headers:{'Accept':'application/json'}
+      });
+      res.ok?(okEl.style.display='block',e.target.reset()):(errEl.style.display='block');
+    } catch { errEl.style.display='block'; }
+    btn.disabled=false; btn.textContent='Envoyer ma demande 🌸';
+    setTimeout(()=>{ okEl.style.display=errEl.style.display='none'; },5000);
+  });
+
+  // Scroll fade
+  document.querySelectorAll('.fi').forEach(f => f.classList.add('animate'));
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}
+  }),{threshold:.1});
+  document.querySelectorAll('.fi').forEach(f=>obs.observe(f));
+</script>
+
+</body>
+</html>
